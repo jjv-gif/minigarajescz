@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniGarajeSCZ — Hot Wheels en Santa Cruz</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2129;--line:#2b333e;--text:#f5f7fa;--muted:#a8b1bd;--red:#ed2737;--red2:#b91d2b;--green:#52d39a;--gold:#f1c36c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{width:min(1140px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b0d10ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.top{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:950;font-size:21px;letter-spacing:-.6px;white-space:nowrap;cursor:pointer}.brand span{color:var(--red)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+button{font:inherit;font-weight:650;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;transition:.15s}
+button:hover{border-color:#758191;transform:translateY(-1px)}
+button.primary{background:var(--red);border-color:var(--red)}button.primary:hover{background:var(--red2)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button.sm{padding:5px 9px;font-size:12px;border-radius:8px}
+a.btn{display:inline-block;text-decoration:none;font-weight:650;color:#fff;background:#1f9d57;border-radius:10px;padding:9px 13px}
+main{padding:26px 0 80px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,44px);background:radial-gradient(ellipse at 85% 10%,#551c26 0,transparent 42%),linear-gradient(120deg,#171b22,#101318);margin-bottom:22px}
+.eyebrow{color:#ff858e;font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-1.2px;margin:10px 0 14px;max-width:650px}
+h2{font-size:25px;letter-spacing:-.5px;margin:0 0 15px}h3{font-size:17px;margin:0 0 8px}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.product-art{height:130px;border-radius:11px;background:radial-gradient(ellipse at 50% 100%,#303845,#171c23 65%);display:grid;place-items:center;font-size:54px;margin-bottom:12px}
+.price{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.stock{font-size:12px;color:var(--green)}.stock.out{color:#ff858e}.stock.low{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{display:flex;gap:9px;align-items:center;margin:15px 0;flex-wrap:wrap}.bar input{flex:1;min-width:160px}
+input,select,textarea{width:100%;background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font:inherit}
+input[type=checkbox],input[type=radio]{width:auto}
+label{display:block;color:var(--muted);font-size:13px;margin:11px 0 5px}
+.hidden{display:none!important}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.pill.demo{border-color:#5a3d20;color:var(--gold)}
+.notice{border:1px solid #5a3d20;background:#241b12;color:#f6d7a5;border-radius:10px;padding:12px;margin:14px 0}
+.trust{border:1px solid #1f5a40;background:#0f2019;color:#bdf0d8;border-radius:10px;padding:12px;margin:14px 0;font-size:13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{border-radius:99px;padding:6px 12px;font-size:13px}.chip.on{background:var(--red);border-color:var(--red)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px;margin:0;color:var(--text);cursor:pointer}
+.opt:has(input:checked){border-color:var(--red);background:#1d1417}
+.opt input{margin-top:4px}.opt span{display:block}
+.cartline{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:20px 0 90px;color:var(--muted);font-size:12px}
+.assistant-cta{display:flex;align-items:center;gap:14px;border:1px solid #5c2931;background:linear-gradient(110deg,#25151a,#17191f);border-radius:15px;padding:17px;margin-top:22px}
+.assistant-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;background:#3a1b22;font-size:24px}
+.qrimg{max-width:190px;border-radius:10px;background:#fff;padding:6px;display:block}
+.product-art{overflow:hidden}.product-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .e{width:46px;height:46px;display:grid;place-items:center;overflow:hidden;border-radius:8px;flex:none}.mini .e img{width:100%;height:100%;object-fit:cover}
+.thumb{display:inline-block;width:34px;height:34px;text-align:center;line-height:34px;vertical-align:middle;overflow:hidden;border-radius:6px;background:#0e1116}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.imgprev{width:120px;height:90px;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;text-align:center;margin:8px 0}.imgprev img{width:100%;height:100%;object-fit:cover}
+[data-detail]{cursor:zoom-in}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(520px,100%);max-height:calc(100vh - 28px);overflow:auto}
+.dclose{position:absolute;top:10px;right:10px;z-index:2;border-radius:99px;background:#000a}
+.dphoto{background:#0e1116;display:grid;place-items:center;min-height:200px;font-size:110px;line-height:1}
+.dphoto img{width:100%;max-height:58vh;object-fit:contain;display:block}
+.dbody{padding:16px}.dbody .price{font-size:28px}
+.qrph{width:190px;height:190px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:10px}
+/* asistente flotante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--red);border-color:var(--red);border-radius:99px;padding:13px 18px;box-shadow:0 8px 28px #0009;font-size:15px}
+.drawer{position:fixed;right:18px;bottom:18px;z-index:40;width:min(400px,calc(100% - 24px));height:min(600px,calc(100% - 36px));background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;box-shadow:0 20px 60px #000c;overflow:hidden}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#25151a,#171b22)}
+.drawer-head b{flex:1}
+.chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0e1116}
+.msg{max-width:92%;padding:10px 12px;border-radius:13px;background:#202731;white-space:pre-wrap}.msg.user{align-self:flex-end;background:#511c26}
+.mini{display:flex;gap:10px;align-items:center;background:#171c23;border:1px solid var(--line);border-radius:11px;padding:9px;margin-top:9px;white-space:normal}
+.mini .e{font-size:30px}.mini .i{flex:1;min-width:0}.mini b{display:block;font-size:14px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.quick button{font-size:12px;padding:6px 10px;border-radius:99px}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat-form input{flex:1;min-width:0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#202731;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1}
+@media(max-width:760px){.split{grid-template-columns:1fr}.top{align-items:flex-start}nav{margin-left:0;width:100%}nav button{flex:1;padding:9px 6px;font-size:13px}.wrap{width:calc(100% - 22px)}.drawer{right:6px;bottom:6px;width:calc(100% - 12px);height:calc(100% - 12px)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.steps b,.steps span{display:block}footer a{color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand" data-view="shop">MiniGaraje<span>SCZ</span></div><nav>
+<button data-view="shop">Tienda</button><button id="navChat">Asistente ✦</button><button data-view="cart">Carrito <span id="cartCount">0</span></button><button data-view="account">Mi cuenta</button><button data-view="orders">Pedidos</button>
+</nav></div></header>
+
+<main class="wrap">
+
+<!-- TIENDA -->
+<section id="shop">
+  <div class="hero"><div class="eyebrow">Coleccionismo en Santa Cruz</div>
+    <h1>Un pequeño garaje.<br>Grandes historias sobre ruedas.</h1>
+    <p class="muted" style="max-width:560px">Modelos Hot Wheels para tu colección o para regalar. Mira con calma, o dile a nuestro asistente qué buscas y cuánto quieres gastar.</p>
+    <div class="bar"><button class="primary" id="heroChat">Encontrar mi próximo auto ✦</button><button id="heroCatalog">Ver catálogo</button></div>
+  </div>
+  <div class="steps"><div><b>1 · Elige</b><span class="muted small">Mira el catálogo o pídele ayuda al asistente.</span></div><div><b>2 · Confirma</b><span class="muted small">Creas el pedido y lo confirmamos por WhatsApp.</span></div><div><b>3 · Recibe</b><span class="muted small">En el punto de entrega o a domicilio. El efectivo se paga al recibir.</span></div></div>
+  <div class="section-head"><div><div class="eyebrow">Selección disponible</div><h2 style="margin:4px 0 0" id="catalogTitle">Modelos del garaje</h2></div><span class="muted small" id="catalogInfo"></span></div>
+  <div class="bar"><input id="search" placeholder="Buscar un modelo…"><select id="sort" style="width:auto"><option value="rel">Orden: destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select></div>
+  <div class="chips" id="chips"></div>
+  <div id="catalog" class="grid" style="margin-top:14px"></div>
+  <p style="text-align:center"><button id="more" class="hidden">Ver más modelos</button></p>
+  <div class="assistant-cta"><div class="assistant-icon">✦</div><div style="flex:1"><b>¿Es para regalar o para tu colección?</b><p class="muted small">Dile al asistente tu presupuesto y qué le gusta a esa persona. Solo te recomienda lo que hay en stock.</p></div><button class="primary" id="ctaChat">Preguntar</button></div>
+</section>
+
+<!-- CARRITO -->
+<section id="cart" class="hidden"><div class="eyebrow">Tu selección</div><h2>Carrito</h2>
+  <div class="split">
+    <div class="card"><div id="cartLines"></div><div class="row" style="padding-top:14px"><b>Total (sin envío)</b><b id="cartTotal">Bs 0</b></div></div>
+    <div class="card"><h3>Finalizar pedido</h3>
+      <div id="checkoutAccountNotice" class="notice"></div>
+      <label>¿Cómo lo recibes? <span class="small">(solo Santa Cruz de la Sierra)</span></label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="dtype" value="punto" checked><div><b>Punto de entrega</b><span class="muted small" id="pointInfo"></span></div></label>
+        <label class="opt"><input type="radio" name="dtype" value="envio"><div><b>Envío a domicilio</b><span class="muted small">El costo del envío lo pagas aparte (no se suma al auto). Se confirma por WhatsApp.</span></div></label>
+      </div>
+      <div id="slotBox"><label>Día y hora de entrega</label><select id="slot"></select></div>
+      <div id="addrBox" class="hidden"><label>Dirección y referencia</label><textarea id="addr" rows="2" maxlength="160" placeholder="Barrio, calle, casa/edificio, referencia…"></textarea></div>
+      <label>¿Cómo pagas?</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="pay" value="efectivo" checked><div><b>Efectivo</b><span class="muted small">Pagas el día de la entrega, cuando ya tienes el auto en la mano.</span></div></label>
+        <label class="opt"><input type="radio" name="pay" value="qr"><div><b>QR</b><span class="muted small">Si prefieres pagar de una vez.</span></div></label>
+      </div>
+      <div id="qrBox" class="hidden" style="margin-top:10px"></div>
+      <div class="trust">🔒 Pagas solo cuando estás de acuerdo con el pedido. El punto de entrega es un lugar público y confirmamos todo por WhatsApp antes de encontrarnos.</div>
+      <button class="primary" id="placeOrder" style="width:100%">Crear pedido</button>
+      <div id="checkoutMsg" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUENTA -->
+<section id="account" class="hidden"><div class="eyebrow">Cuenta de cliente</div><h2>Mi cuenta</h2>
+  <div class="split"><div class="card" id="accountCard"></div>
+  <div class="card"><h3>¿Para qué sirve?</h3><p class="muted small">Tu nombre y WhatsApp sirven para coordinar la entrega y ver tus pedidos. Tu cuenta usa correo y contraseña seguros.</p></div></div>
+</section>
+
+<!-- PEDIDOS -->
+<section id="orders" class="hidden"><div class="eyebrow">Tus compras</div><h2>Pedidos</h2><div id="orderList" class="grid"></div></section>
+
+</main>
+
+<footer><div class="wrap">MiniGarajeSCZ · Pago en efectivo al recibir o por QR · Entregas solo en Santa Cruz de la Sierra</div></footer>
+
+<!-- ASISTENTE -->
+<button class="fab" id="fab">✦ Asistente</button>
+<div class="drawer hidden" id="drawer" role="dialog" aria-label="Asistente MiniGarajeSCZ">
+  <div class="drawer-head"><span style="font-size:22px">✦</span><b>Copiloto MiniGaraje</b><button class="sm" id="chatReset" title="Reiniciar">↺</button><button class="sm" id="chatClose" title="Cerrar">✕</button></div>
+  <div class="chat" id="chat"></div>
+  <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ej. regalo para mi amigo, hasta Bs 50…" autocomplete="off" required><button class="primary">Enviar</button></form>
+</div>
+<div class="modal hidden" id="detail" role="dialog" aria-modal="true" aria-label="Detalle del auto"><div class="modal-box" id="dBox"></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const KEY='minigarajescz_demo_v8';
+const TYPES=['Deportivo','Retro / Clásico','Camioneta / Wagon','Muscle','Todoterreno','Fantasía','Otros'];
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const STATUSES=['Pendiente','Pendiente de pago QR','Confirmado','Entregado','Cancelado'];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'Bs '+Number(v).toFixed(2).replace(/\.00$/,'');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* ---------- ESTADO ---------- */
+const SB=supabase.createClient('https://eragwigcbbggxyxaytug.supabase.co','sb_publishable_IV2jwVkrlItCBgRR9i7ppg_ffWbzHXu');
+let state={products:[],orders:[],cart:{},account:null,cfg:{place:'Plaza 24',days:[],hour:'16:00',whatsapp:'',qr:null}};
+try{state.cart=JSON.parse(localStorage.getItem(KEY+'_cart')||'{}')}catch(e){}
+const mapP=r=>({id:r.id,name:r.name,price:+r.price,stock:r.stock,type:r.type,kw:r.kw||'',emoji:r.emoji||'🏎️',img:r.img_url,desc:r.description||'',visible:r.visible,demo:false});
+async function loadProducts(){const{data}=await SB.from('products').select('*').eq('visible',true).order('id');if(data){state.products=data.map(mapP);for(const id in state.cart)if(!prod(id))delete state.cart[id];renderChips();renderCatalog();renderCart()}}
+async function loadCfg(){const{data}=await SB.from('settings').select('*').eq('id',1).single();if(data){state.cfg={place:data.place,days:data.days||[],hour:data.hour,whatsapp:data.whatsapp,qr:data.qr_url};renderCart()}}
+async function loadOrders(){if(!state.account){state.orders=[];renderOrders();return}const{data}=await SB.from('orders').select('*').order('created_at',{ascending:false});state.orders=(data||[]).map(o=>({id:o.id,account:o.customer_name,whatsapp:o.whatsapp,lines:o.lines,total:+o.total,delivery:o.delivery,payment:o.payment,status:o.status,created:new Date(o.created_at).toLocaleString('es-BO')}));renderOrders()}
+
+function save(){try{localStorage.setItem(KEY+'_cart',JSON.stringify(state.cart))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const prod=id=>state.products.find(p=>p.id===+id);
+const artHtml=p=>p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:esc(p.emoji||'🏎️');
+function readImage(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.onerror=()=>toast('No pude leer esa imagen.');im.src=r.result};r.onerror=()=>toast('No pude leer esa imagen.');r.readAsDataURL(file)}
+
+/* ---------- NAVEGACIÓN ---------- */
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));
+ if(id==='cart')renderCart();if(id==='account')renderAccount();if(id==='orders')loadOrders();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+
+/* ---------- CATÁLOGO ---------- */
+let filter='Todos';let shown=8;
+function renderChips(){$('chips').innerHTML=['Todos',...TYPES].map(t=>`<button class="chip ${t===filter?'on':''}" data-chip="${esc(t)}">${esc(t)}</button>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;filter=b.dataset.chip;shown=8;renderChips();renderCatalog()});
+function stockLabel(p){return p.stock<1?['Agotado','out']:p.stock===1?['Última unidad','low']:[p.stock+' disponibles','']}
+function renderCatalog(){
+ const q=norm($('search').value.trim());const s=$('sort').value;
+ let items=state.products.filter(p=>p.visible&&(filter==='Todos'||p.type===filter)&&norm(p.name+' '+p.kw+' '+p.type).includes(q));
+ items.sort((a,b)=>(b.stock>0)-(a.stock>0)||(s==='asc'?a.price-b.price:s==='desc'?b.price-a.price:0));
+ $('catalogInfo').textContent=items.length+' modelo(s)';
+ $('catalog').innerHTML=items.slice(0,shown).map(p=>{const [l,c]=stockLabel(p);return`<article class="card"><div class="product-art" data-detail="${p.id}" title="Ver foto completa">${artHtml(p)}</div><h3 data-detail="${p.id}">${esc(p.name)}</h3><div class="row" style="justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="pill">${esc(p.type)}</span>${p.demo?'<span class="pill demo">ejemplo</span>':''}</div><div class="row"><span class="price">${money(p.price)}</span><span class="stock ${c}">${l}</span></div><p><button style="width:100%;margin-bottom:8px" data-detail="${p.id}">Ver foto y detalles</button><button class="primary" style="width:100%" ${p.stock?'':'disabled'} onclick="addToCart(${p.id})">${p.stock?'Añadir al carrito':'Agotado'}</button></p></article>`}).join('')||'<p class="muted">No encontramos modelos con ese filtro. Prueba otra búsqueda o pregúntale al asistente ✦</p>';
+ $('more').classList.toggle('hidden',items.length<=shown);renderCount()}
+function openDetail(id){const p=prod(id);if(!p)return;const [l,c]=stockLabel(p);
+ $('dBox').innerHTML=`<button class="dclose sm" id="dClose" aria-label="Cerrar">✕</button><div class="dphoto">${artHtml(p)}</div><div class="dbody"><h2 style="margin:0 0 8px">${esc(p.name)}</h2><div class="row" style="justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="pill">${esc(p.type)}</span>${p.demo?'<span class="pill demo">ejemplo</span>':''}</div><div class="row"><span class="price">${money(p.price)}</span><span class="stock ${c}">${l}</span></div>${p.desc?`<p style="margin-top:12px">${esc(p.desc)}</p>`:''}<p class="muted small">Entrega solo en Santa Cruz · Pago en efectivo al recibir o por QR.</p><button class="primary" style="width:100%" id="dAdd" ${p.stock?'':'disabled'}>${p.stock?'Añadir al carrito':'Agotado'}</button><button style="width:100%;margin-top:8px" id="dCart">Ver carrito</button></div>`;
+ $('dClose').onclick=closeDetail;$('dAdd').onclick=()=>addToCart(p.id);$('dCart').onclick=()=>{closeDetail();show('cart')};
+ $('detail').classList.remove('hidden');$('dBox').scrollTop=0}
+function closeDetail(){$('detail').classList.add('hidden')}
+function modalBox(h){$('dBox').innerHTML=h;$('detail').classList.remove('hidden')}
+function confirmBox(msg,ok){modalBox(`<div class="dbody"><p>${esc(msg)}</p><div class="row"><button id="cNo" style="flex:1">Cancelar</button><button class="primary" id="cYes" style="flex:1">Sí, continuar</button></div></div>`);$('cNo').onclick=closeDetail;$('cYes').onclick=()=>{closeDetail();ok()}}
+
+$('detail').addEventListener('click',e=>{if(e.target===$('detail'))closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+$('catalog').addEventListener('click',e=>{const dt=e.target.closest('[data-detail]');if(dt)openDetail(+dt.dataset.detail)});
+$('more').onclick=()=>{shown+=8;renderCatalog()};$('search').addEventListener('input',()=>{shown=8;renderCatalog()});$('sort').addEventListener('change',renderCatalog);
+$('heroCatalog').onclick=()=>$('catalogTitle').scrollIntoView({behavior:'smooth'});
+
+/* ---------- CARRITO ---------- */
+function renderCount(){$('cartCount').textContent=Object.values(state.cart).reduce((a,b)=>a+b,0)}
+function addToCart(id){const p=prod(id);if(!p||p.stock<1)return;const n=state.cart[id]||0;if(n>=p.stock){toast('No hay más unidades de este auto.');return}state.cart[id]=n+1;save();renderCount();renderCart();toast('Añadido: '+p.name)}
+function changeQty(id,d){const p=prod(id);const n=(state.cart[id]||0)+d;if(!p||n<1){delete state.cart[id]}else if(n>p.stock){toast('No hay más unidades.');return}else state.cart[id]=n;save();renderCount();renderCart()}
+function nextSlots(){const out=[];const now=new Date();for(let i=1;i<=28&&out.length<6;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(state.cfg.days.includes(d.getDay()))out.push(DAYS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+' · '+state.cfg.hour)}return out}
+function qrHtml(){return state.cfg.qr?`<img class="qrimg" alt="QR de pago" src="${state.cfg.qr}">`:'<div class="qrph">Aquí aparecerá tu QR de pago (súbelo en Admin)</div>'}
+function renderCart(){
+ let total=0;const entries=Object.entries(state.cart).filter(([id,q])=>q>0&&prod(id));
+ $('cartLines').innerHTML=entries.map(([id,q])=>{const p=prod(id);total+=p.price*q;return`<div class="cartline"><div><b>${esc(p.name)}</b><div class="muted small">${money(p.price)} c/u</div></div><div class="qty"><button class="sm" onclick="changeQty(${p.id},-1)">−</button><b>${q}</b><button class="sm" onclick="changeQty(${p.id},1)">+</button></div></div>`}).join('')||'<p class="muted">Tu carrito está vacío. ¡Mira el catálogo o pregúntale al asistente!</p>';
+ $('cartTotal').textContent=money(total);$('placeOrder').disabled=!entries.length;
+ $('checkoutAccountNotice').textContent=state.account?'Pedido a nombre de '+state.account.name+'.':'Para pedir, primero crea tu cuenta (solo toma 10 segundos) en “Mi cuenta”.';
+ $('checkoutAccountNotice').className=state.account?'trust':'notice';
+ $('pointInfo').textContent=state.cfg.place+' · '+(state.cfg.days.length?state.cfg.days.map(d=>DAYS[d]).join(', ')+' a las '+state.cfg.hour:'por definir');
+ const prev=$('slot').value;const slots=nextSlots();$('slot').innerHTML=slots.map(s=>`<option>${esc(s)}</option>`).join('')||'<option value="">No hay días de entrega configurados</option>';if(slots.includes(prev))$('slot').value=prev;
+ syncCheckout()}
+function syncCheckout(){const envio=document.querySelector('[name=dtype]:checked').value==='envio';$('slotBox').classList.toggle('hidden',envio);$('addrBox').classList.toggle('hidden',!envio);
+ const qr=document.querySelector('[name=pay]:checked').value==='qr';$('qrBox').classList.toggle('hidden',!qr);if(qr)$('qrBox').innerHTML='<p class="muted small">Escanea para pagar. Luego confirma tu pedido por WhatsApp y te respondo a la brevedad.</p>'+qrHtml()}
+document.querySelectorAll('[name=dtype],[name=pay]').forEach(r=>r.addEventListener('change',syncCheckout));
+function orderText(o){return `Hola, soy ${o.account}. Quiero confirmar mi pedido ${o.id}:\n`+o.lines.map(l=>`- ${l.name} x${l.qty}`).join('\n')+`\nTotal: ${money(o.total)}\nEntrega: ${o.delivery}\nPago: ${o.payment}`}
+function waLink(o){return state.cfg.whatsapp?`https://wa.me/591${state.cfg.whatsapp}?text=${encodeURIComponent(orderText(o))}`:''}
+$('placeOrder').onclick=async()=>{
+ if(!state.account){show('account');toast('Primero inicia sesión o crea tu cuenta.');return}
+ const items=Object.entries(state.cart).filter(([id,q])=>q>0&&prod(id)).map(([id,q])=>({id:+id,qty:q}));if(!items.length)return;
+ const envio=document.querySelector('[name=dtype]:checked').value==='envio';const qr=document.querySelector('[name=pay]:checked').value==='qr';
+ let delivery;
+ if(envio){const a=$('addr').value.trim();if(a.length<8){$('checkoutMsg').innerHTML='<div class="notice">Escribe tu dirección y una referencia para el envío.</div>';return}delivery='Envío a domicilio: '+a+' (costo de envío aparte, a confirmar)'}
+ else{if(!$('slot').value){$('checkoutMsg').innerHTML='<div class="notice">No hay días de entrega disponibles ahora. Prueba el envío a domicilio.</div>';return}delivery='Punto de entrega '+state.cfg.place+' · '+$('slot').value}
+ const payment=qr?'QR':'Efectivo (se paga en la entrega)';
+ const lines=items.map(i=>({name:prod(i.id).name,qty:i.qty}));const total=items.reduce((a,i)=>a+prod(i.id).price*i.qty,0);
+ $('placeOrder').disabled=true;
+ const{data,error}=await SB.rpc('create_order',{p_name:state.account.name,p_whatsapp:state.account.whatsapp,p_items:items,p_delivery:delivery,p_payment:payment});
+ $('placeOrder').disabled=false;
+ if(error){$('checkoutMsg').innerHTML='<div class="notice">'+(/stock/i.test(error.message)?'Alguien se llevó una unidad antes que tú. Revisa tu carrito.':'No se pudo crear el pedido. Intenta de nuevo.')+'</div>';loadProducts();return}
+ const o={id:data,account:state.account.name,lines,total,delivery,payment};
+ state.cart={};save();loadProducts();loadOrders();renderCart();
+ const link=waLink(o);
+ $('checkoutMsg').innerHTML=`<div class="trust"><b>¡Pedido ${esc(o.id)} creado!</b><br>Total: ${money(o.total)}${envio?' + envío (aparte)':''}.<br>${link?`<a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="${link}">Confirmar por WhatsApp</a>`:'<span class="muted">Te contactaremos por WhatsApp para confirmar.</span>'}</div>`}
+
+/* ---------- CUENTA ---------- */
+let accMode='login';
+function renderAccount(){
+ if(state.account){$('accountCard').innerHTML=`<h3>¡Hola, ${esc(state.account.name)}!</h3><p class="muted small">${esc(state.account.email)} · WhatsApp: ${esc(state.account.whatsapp)}</p><p><button class="primary" id="goOrders">Ver mis pedidos</button> <button id="logout">Cerrar sesión</button></p>`;$('goOrders').onclick=()=>show('orders');$('logout').onclick=()=>SB.auth.signOut();return}
+ const su=accMode==='signup';
+ $('accountCard').innerHTML=`<h3>${su?'Crear mi cuenta':'Iniciar sesión'}</h3><form id="accountForm">${su?'<label>Nombre o apodo</label><input id="accName" maxlength="40" required><label>WhatsApp (8 dígitos)</label><input id="accWa" inputmode="numeric" maxlength="12" required placeholder="7XXXXXXX">':''}<label>Correo</label><input id="accMail" type="email" required><label>Contraseña (mínimo 6)</label><input id="accPass" type="password" minlength="6" required><p><button class="primary">${su?'Crear cuenta':'Entrar'}</button> <button type="button" id="accSwap">${su?'Ya tengo cuenta':'Soy nuevo'}</button></p></form><p id="accMsg" class="small" style="color:#ff858e"></p>`;
+ $('accSwap').onclick=()=>{accMode=su?'login':'signup';renderAccount()};
+ $('accountForm').onsubmit=async e=>{e.preventDefault();const email=$('accMail').value.trim(),password=$('accPass').value;let r;
+  if(su){const name=$('accName').value.trim(),wa=$('accWa').value.replace(/\D/g,'');if(!/^[67]\d{7}$/.test(wa)){$('accMsg').textContent='Escribe un número de 8 dígitos que empiece con 6 o 7.';return}r=await SB.auth.signUp({email,password,options:{data:{name,whatsapp:wa}}})}
+  else r=await SB.auth.signInWithPassword({email,password});
+  $('accMsg').textContent=r.error?(r.error.message.includes('Invalid login')?'Correo o contraseña incorrectos.':r.error.message):'';if(!r.error)toast('Listo ✔')}}
+
+/* ---------- PEDIDOS ---------- */
+function renderOrders(){
+ if(!state.account){$('orderList').innerHTML='<p class="muted">Crea tu cuenta para ver tus pedidos.</p>';return}
+ const mine=state.orders;
+ $('orderList').innerHTML=mine.map(o=>{const l=waLink(o);return`<article class="card"><b>Pedido ${esc(o.id)}</b> <span class="pill">${esc(o.status)}</span><p class="muted small">${esc(o.created)}<br>${esc(o.delivery)}<br>Pago: ${esc(o.payment)}</p><p>${o.lines.map(x=>esc(x.name)+' × '+x.qty).join('<br>')}</p><b>${money(o.total)}</b>${l?`<p><a class="btn" target="_blank" rel="noopener" href="${l}">Escribir por WhatsApp</a></p>`:''}</article>`}).join('')||'<p class="muted">Todavía no tienes pedidos.</p>'}
+
+/* ---------- ASISTENTE ---------- */
+let chatMsgs=[];let ctx={budget:null,types:[],shown:[]};
+const TYPE_WORDS={'Deportivo':['deportiv','rapid','veloz','carrera','racing','sport','velocidad'],'Retro / Clásico':['retro','clasic','antigu','vintage','viejo','vocho','escarabajo'],'Camioneta / Wagon':['camioneta','wagon','familiar','suv','volvo'],'Muscle':['muscle','mustang','potente','americano','fuerte'],'Todoterreno':['todoterreno','jeep','offroad','off-road','4x4','aventura','monta','barro'],'Fantasía':['fantasia','raro','dragon','loco','diferente','unico','original','especial']};
+function parseBudget(t){if(/^\s*\d+([.,]\d+)?\s*$/.test(t))return parseFloat(t.replace(',','.'));
+ const m=t.match(/(?:bs\.?|bolivianos?|bob)\s*(\d+(?:[.,]\d+)?)/)||t.match(/(\d+(?:[.,]\d+)?)\s*(?:bs\.?|bolivianos?|bob)/)||t.match(/(?:hasta|menos de|maximo|max|presupuesto(?: de)?|tengo|gastar)\s*(\d+(?:[.,]\d+)?)/);return m?parseFloat(m[1].replace(',','.')):null}
+function parseTypes(t){return TYPES.filter(ty=>TYPE_WORDS[ty].some(w=>t.includes(w)))}
+function botSay(text,ids,quick){chatMsgs.push({role:'bot',text,ids:ids||[],quick:quick||[]});renderChat()}
+function renderChat(){
+ $('chat').innerHTML=chatMsgs.map((m,i)=>{
+  if(m.role==='user')return`<div class="msg user">${esc(m.text)}</div>`;
+  const cards=m.ids.map(prod).filter(Boolean).map(p=>`<div class="mini"><span class="e" data-detail="${p.id}" title="Ver foto completa">${artHtml(p)}</span><div class="i"><b>${esc(p.name)}</b><span class="muted small">${esc(p.type)} · ${money(p.price)}${p.demo?' · ejemplo':''}</span></div><button class="primary sm" ${p.stock?'':'disabled'} data-add="${p.id}">Añadir</button></div>`).join('');
+  const q=(i===chatMsgs.length-1&&m.quick.length)?`<div class="quick">${m.quick.map(x=>`<button data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'';
+  return`<div class="msg">${esc(m.text)}${cards}${q}</div>`}).join('');
+ $('chat').scrollTop=$('chat').scrollHeight}
+$('chat').addEventListener('click',e=>{const dt=e.target.closest('[data-detail]');if(dt){openDetail(+dt.dataset.detail);return}const a=e.target.closest('[data-add]');if(a){addToCart(+a.dataset.add);return}const q=e.target.closest('[data-q]');if(q)ask(q.dataset.q)});
+function ask(text){text=text.trim();if(!text)return;chatMsgs.push({role:'user',text});renderChat();setTimeout(()=>reply(text),250)}
+function startChat(){ctx={budget:null,types:[],shown:[]};chatMsgs=[];botSay('¡Hola! 👋 Soy el copiloto de MiniGarajeSCZ. Te ayudo a elegir un auto, sin apuros. Solo te muestro lo que realmente hay en stock.\n\n¿Qué buscas hoy?',[],['🎁 Un regalo','🏁 Para mi colección','Ver lo disponible','¿Cómo pago?','¿Cómo es la entrega?'])}
+function openChat(){$('drawer').classList.remove('hidden');$('fab').classList.add('hidden');if(!chatMsgs.length)startChat();setTimeout(()=>$('chatInput').focus(),50)}
+function closeChat(){$('drawer').classList.add('hidden');$('fab').classList.remove('hidden')}
+['fab','navChat','heroChat','ctaChat'].forEach(id=>$(id).addEventListener('click',openChat));
+$('chatClose').onclick=closeChat;$('chatReset').onclick=startChat;
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatInput').value;$('chatInput').value='';ask(v)});
+
+function availList(){return state.products.filter(p=>p.visible&&p.stock>0)}
+function reply(raw){
+ const t=norm(raw);const avail=availList();const hasDemo=a=>a.some(p=>p.demo);
+ // preguntas frecuentes
+ if(/(pago|pagar|qr|efectivo|transferenc|cobr)/.test(t)&&!/(hasta|menos de)/.test(t))
+  return botSay('Tienes 2 formas de pagar:\n• Efectivo: pagas el día de la entrega, cuando ya tienes el auto en la mano.\n• QR: si prefieres pagar en el momento.\n\nTú eliges al finalizar el pedido.',[],['¿Cómo es la entrega?','Ver lo disponible']);
+ if(/(entreg|envio|enviar|plaza|domicilio|recoger|recojo|delivery)/.test(t)){
+  const dias=state.cfg.days.length?state.cfg.days.map(d=>DAYS[d]).join(', ')+' a las '+state.cfg.hour:'por definir';
+  return botSay(`Entregamos solo en Santa Cruz de la Sierra, por ahora. Hay 2 opciones:\n• Punto de entrega: ${state.cfg.place} (${dias}).\n• Envío a domicilio: el costo del envío lo pagas aparte y se confirma por WhatsApp.`,[],['¿Cómo pago?','Ver lo disponible'])}
+ if(/(estaf|segur|confi|garantia|fiable|real\b|verdad)/.test(t))
+  return botSay('Entendido, es importante. Por eso:\n• La entrega es en un lugar público.\n• Con efectivo pagas recién al recibir el auto.\n• Confirmamos todo por WhatsApp antes de encontrarnos.\n• Solo se muestra lo que hay en stock.',[],['Ver lo disponible','¿Cómo pago?']);
+ if(/^(hola|buenas|hey|holi|buen dia|buenos dias|buenas tardes|buenas noches|que tal)\b/.test(t)&&t.split(/\s+/).length<=4)
+  return botSay('¡Hola! 😄 ¿Buscas un regalo, algo para tu colección, o tienes un presupuesto en mente?',[],['🎁 Un regalo','🏁 Para mi colección','Ver lo disponible']);
+ if(/^(gracias|genial|perfecto|listo|ok|vale|dale)\b/.test(t)&&t.split(/\s+/).length<=3)
+  return botSay('¡De nada! Si quieres, añade tu favorito al carrito y finaliza el pedido cuando estés listo. 🏎️',[],['Ver otras opciones']);
+ if(!avail.length)return botSay('Ahora mismo no tengo autos disponibles. Vuelve pronto, el garaje se renueva. 🚗');
+ // listados
+ if(/(disponible|stock|catalogo|que tienen|que hay|todos|ver todo|inventario|ver lo)/.test(t)){
+  const ids=avail.map(p=>p.id);ctx.shown=ids.slice(0,4);
+  return botSay(`Ahora hay ${avail.length} modelo(s) disponibles. Te muestro ${Math.min(4,avail.length)}${avail.length>4?' (el resto está en el catálogo)':''}:`+(hasDemo(avail)?'\n(Los marcados “ejemplo” son de prueba.)':''),ids.slice(0,4),['Para un regalo','Algo económico'])}
+ if(/(barat|economic|mas bajo|menor precio|mas accesible)/.test(t)){const s=[...avail].sort((a,b)=>a.price-b.price).slice(0,3);ctx.shown=s.map(p=>p.id);return botSay('Estas son las opciones más accesibles ahora:',ctx.shown,['Ver otras opciones','Cambiar presupuesto'])}
+ if(/(mas caro|premium|el mejor|lujo|top)/.test(t)){const s=[...avail].sort((a,b)=>b.price-a.price).slice(0,2);ctx.shown=s.map(p=>p.id);return botSay('Lo más especial (y de mayor precio) que tengo ahora:',ctx.shown,['Algo más económico'])}
+ if(/(sorprend|aleatori|cualquiera|ni idea|no se\b)/.test(t)){const p=avail[Math.floor(Math.random()*avail.length)];ctx.shown.push(p.id);return botSay('¡Va una sorpresa! 🎲 Creo que este puede gustar:',[p.id],['Otra sorpresa','Dime mi presupuesto'])}
+ if(/(cambiar presupuesto|dime mi presupuesto|nuevo presupuesto)/.test(t)){ctx.budget=null;return botSay('Perfecto. Dime tu presupuesto, por ejemplo: “hasta Bs 50”.',[],['Hasta Bs 30','Hasta Bs 50','Hasta Bs 80'])}
+ // recomendación
+ const b=parseBudget(t);if(b!=null)ctx.budget=b;
+ const ty=parseTypes(t);if(ty.length)ctx.types=ty;
+ const more=/(otra|otro|mas opciones|distint|diferente|ver otras)/.test(t);
+ const gift=/(regalo|regalar|cumple|aniversario|amigo|amiga|hermano|papa|pareja|novio|novia|sobrino|hijo|nino)/.test(t);
+ const coll=/(colecc)/.test(t);
+ if(b==null&&!ty.length&&!gift&&!coll&&!more&&t.length<40)
+  return botSay('Para recomendarte bien necesito saber un poco más. Puedes decirme tu presupuesto (“hasta Bs 40”), el estilo que le gusta (deportivo, retro, todoterreno…) o para quién es.',[],['Hasta Bs 30','Hasta Bs 50','Deportivo','Retro','Sorpréndeme']);
+ let cands=avail.filter(p=>ctx.budget==null||p.price<=ctx.budget);
+ if(!cands.length){const min=Math.min(...avail.map(p=>p.price));const c=avail.filter(p=>p.price===min).slice(0,1);ctx.shown=c.map(p=>p.id);return botSay(`Con Bs ${ctx.budget} no tengo nada disponible por ahora. Lo más económico que hay cuesta ${money(min)}. ¿Te muestro esa opción?`,c.map(p=>p.id),['Cambiar presupuesto'])}
+ let note='';
+ if(ctx.types.length){const m=cands.filter(p=>ctx.types.includes(p.type));if(m.length)cands=m;else note=`De estilo ${ctx.types.join('/').toLowerCase()} no tengo disponible dentro de ese rango, pero estos otros podrían gustarte.\n\n`}
+ const words=t.split(/\W+/).filter(w=>w.length>4);
+ const score=p=>{let s=ctx.types.includes(p.type)?3:0;const h=norm(p.name+' '+p.kw);words.forEach(w=>{if(h.includes(w))s+=2});return s};
+ let ranked=cands.map(p=>({p,s:score(p)})).sort((a,c)=>c.s-a.s||c.p.price-a.p.price).map(x=>x.p);
+ if(more){const fresh=ranked.filter(p=>!ctx.shown.includes(p.id));if(!fresh.length){return botSay('Esas eran todas las opciones dentro de lo que pediste. Puedes subir un poco el presupuesto o cambiar de estilo.',[],['Cambiar presupuesto','Ver lo disponible'])}ranked=fresh}
+ const pick=ranked.slice(0,3);ctx.shown=[...new Set([...ctx.shown,...pick.map(p=>p.id)])];
+ const who=gift?'para regalar':coll?'para tu colección':'';
+ const bits=[ctx.budget!=null?'hasta '+money(ctx.budget):'',ctx.types.length?'estilo '+ctx.types.join('/').toLowerCase():''].filter(Boolean).join(', ');
+ let txt=note+(pick.length===1?'Te recomiendo este modelo':'Te recomiendo estos '+pick.length+' modelos')+(who?' '+who:'')+(bits?' ('+bits+')':'')+':';
+ if(hasDemo(pick))txt+='\n(Los marcados “ejemplo” son de prueba.)';
+ const quick=['Ver otras opciones'];if(ctx.budget==null)quick.unshift('Dime mi presupuesto');quick.push('¿Cómo pago?','¿Cómo es la entrega?');
+ botSay(txt,pick.map(p=>p.id),quick)}
+
+/* ---------- INICIO ---------- */
+function renderAll(){renderChips();renderCatalog();renderCart();renderOrders();renderAccount();if(chatMsgs.length)renderChat()}
+renderAll();loadProducts();loadCfg();
+SB.channel('tienda').on('postgres_changes',{event:'*',schema:'public',table:'products'},loadProducts).on('postgres_changes',{event:'*',schema:'public',table:'settings'},loadCfg).subscribe();
+SB.auth.onAuthStateChange((_e,ses)=>{const u=ses&&ses.user;state.account=u?{name:(u.user_metadata&&u.user_metadata.name)||u.email,whatsapp:(u.user_metadata&&u.user_metadata.whatsapp)||'',email:u.email}:null;renderAccount();renderCart();loadOrders()});
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>MiniGarajeSCZ — Panel</title><style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2129;--line:#2b333e;--text:#f5f7fa;--muted:#a8b1bd;--red:#ed2737;--red2:#b91d2b;--green:#52d39a;--gold:#f1c36c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{width:min(1140px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b0d10ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.top{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:950;font-size:21px;letter-spacing:-.6px;white-space:nowrap;cursor:pointer}.brand span{color:var(--red)}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+button{font:inherit;font-weight:650;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;transition:.15s}
+button:hover{border-color:#758191;transform:translateY(-1px)}
+button.primary{background:var(--red);border-color:var(--red)}button.primary:hover{background:var(--red2)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button.sm{padding:5px 9px;font-size:12px;border-radius:8px}
+a.btn{display:inline-block;text-decoration:none;font-weight:650;color:#fff;background:#1f9d57;border-radius:10px;padding:9px 13px}
+main{padding:26px 0 80px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,5vw,44px);background:radial-gradient(ellipse at 85% 10%,#551c26 0,transparent 42%),linear-gradient(120deg,#171b22,#101318);margin-bottom:22px}
+.eyebrow{color:#ff858e;font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-1.2px;margin:10px 0 14px;max-width:650px}
+h2{font-size:25px;letter-spacing:-.5px;margin:0 0 15px}h3{font-size:17px;margin:0 0 8px}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.product-art{height:130px;border-radius:11px;background:radial-gradient(ellipse at 50% 100%,#303845,#171c23 65%);display:grid;place-items:center;font-size:54px;margin-bottom:12px}
+.price{font-size:22px;font-weight:900;letter-spacing:-.5px}
+.stock{font-size:12px;color:var(--green)}.stock.out{color:#ff858e}.stock.low{color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{display:flex;gap:9px;align-items:center;margin:15px 0;flex-wrap:wrap}.bar input{flex:1;min-width:160px}
+input,select,textarea{width:100%;background:#0e1116;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font:inherit}
+input[type=checkbox],input[type=radio]{width:auto}
+label{display:block;color:var(--muted);font-size:13px;margin:11px 0 5px}
+.hidden{display:none!important}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.pill.demo{border-color:#5a3d20;color:var(--gold)}
+.notice{border:1px solid #5a3d20;background:#241b12;color:#f6d7a5;border-radius:10px;padding:12px;margin:14px 0}
+.trust{border:1px solid #1f5a40;background:#0f2019;color:#bdf0d8;border-radius:10px;padding:12px;margin:14px 0;font-size:13px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{border-radius:99px;padding:6px 12px;font-size:13px}.chip.on{background:var(--red);border-color:var(--red)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px;margin:0;color:var(--text);cursor:pointer}
+.opt:has(input:checked){border-color:var(--red);background:#1d1417}
+.opt input{margin-top:4px}.opt span{display:block}
+.cartline{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;gap:6px;align-items:center}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:20px 0 90px;color:var(--muted);font-size:12px}
+.assistant-cta{display:flex;align-items:center;gap:14px;border:1px solid #5c2931;background:linear-gradient(110deg,#25151a,#17191f);border-radius:15px;padding:17px;margin-top:22px}
+.assistant-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;background:#3a1b22;font-size:24px}
+.qrimg{max-width:190px;border-radius:10px;background:#fff;padding:6px;display:block}
+.product-art{overflow:hidden}.product-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .e{width:46px;height:46px;display:grid;place-items:center;overflow:hidden;border-radius:8px;flex:none}.mini .e img{width:100%;height:100%;object-fit:cover}
+.thumb{display:inline-block;width:34px;height:34px;text-align:center;line-height:34px;vertical-align:middle;overflow:hidden;border-radius:6px;background:#0e1116}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.imgprev{width:120px;height:90px;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;text-align:center;margin:8px 0}.imgprev img{width:100%;height:100%;object-fit:cover}
+[data-detail]{cursor:zoom-in}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-box{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(520px,100%);max-height:calc(100vh - 28px);overflow:auto}
+.dclose{position:absolute;top:10px;right:10px;z-index:2;border-radius:99px;background:#000a}
+.dphoto{background:#0e1116;display:grid;place-items:center;min-height:200px;font-size:110px;line-height:1}
+.dphoto img{width:100%;max-height:58vh;object-fit:contain;display:block}
+.dbody{padding:16px}.dbody .price{font-size:28px}
+.qrph{width:190px;height:190px;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:10px}
+/* asistente flotante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--red);border-color:var(--red);border-radius:99px;padding:13px 18px;box-shadow:0 8px 28px #0009;font-size:15px}
+.drawer{position:fixed;right:18px;bottom:18px;z-index:40;width:min(400px,calc(100% - 24px));height:min(600px,calc(100% - 36px));background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;box-shadow:0 20px 60px #000c;overflow:hidden}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#25151a,#171b22)}
+.drawer-head b{flex:1}
+.chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0e1116}
+.msg{max-width:92%;padding:10px 12px;border-radius:13px;background:#202731;white-space:pre-wrap}.msg.user{align-self:flex-end;background:#511c26}
+.mini{display:flex;gap:10px;align-items:center;background:#171c23;border:1px solid var(--line);border-radius:11px;padding:9px;margin-top:9px;white-space:normal}
+.mini .e{font-size:30px}.mini .i{flex:1;min-width:0}.mini b{display:block;font-size:14px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.quick button{font-size:12px;padding:6px 10px;border-radius:99px}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat-form input{flex:1;min-width:0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#202731;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:60;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1}
+@media(max-width:760px){.split{grid-template-columns:1fr}.top{align-items:flex-start}nav{margin-left:0;width:100%}nav button{flex:1;padding:9px 6px;font-size:13px}.wrap{width:calc(100% - 22px)}.drawer{right:6px;bottom:6px;width:calc(100% - 12px);height:calc(100% - 12px)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.steps b,.steps span{display:block}footer a{color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap top"><div class="brand">MiniGaraje<span>SCZ</span> · Panel</div><nav id="nav" class="hidden"><button data-t="cars">Autos</button><button data-t="ords">Pedidos <span id="oCount"></span></button><button data-t="cfg">Ajustes</button><button id="out">Salir</button></nav></div></header>
+<main class="wrap">
+<section id="login" class="card" style="max-width:380px;margin:40px auto"><h2>Acceso vendedor</h2><form id="lf"><label>Correo</label><input id="em" type="email" required><label>Contraseña</label><input id="pw" type="password" required><p><button class="primary" style="width:100%">Entrar</button></p></form><p id="lm" class="small" style="color:#ff858e"></p></section>
+<section id="cars" class="hidden"><div class="split">
+ <form class="card" id="pf"><h3 id="pt">Añadir auto</h3>
+  <label>Nombre</label><input id="pName" required maxlength="60">
+  <div class="row" style="align-items:flex-start"><div style="flex:1"><label>Precio (Bs)</label><input id="pPrice" type="number" min=".01" step=".01" required></div><div style="flex:1"><label>Stock</label><input id="pStock" type="number" min="0" value="1" required></div></div>
+  <label>Tipo</label><select id="pType"></select>
+  <label>Palabras clave (ayudan al asistente)</label><input id="pKw" maxlength="80" placeholder="ej: rápido, japonés, azul, regalo niño">
+  <label>Descripción</label><textarea id="pDesc" rows="2" maxlength="200"></textarea>
+  <label>Foto</label><input id="pFile" type="file" accept="image/*"><div class="imgprev" id="prev">Sin foto</div>
+  <label>Emoji (si no hay foto)</label><input id="pEmoji" placeholder="🏎️" maxlength="4">
+  <p><button class="primary" id="pSave">Guardar auto</button> <button type="button" id="pCancel" class="hidden">Cancelar</button></p></form>
+ <div class="card"><h3>Resumen</h3><p id="stat" class="muted"></p><p class="muted small">Los cambios se ven al instante en la tienda.</p></div></div>
+ <div class="card" style="margin-top:15px"><h3>Inventario</h3><div id="inv" class="tablewrap"></div></div></section>
+<section id="ords" class="hidden"><h2>Pedidos</h2><div class="card"><div id="ordTbl" class="tablewrap"></div></div></section>
+<section id="cfg" class="hidden"><h2>Ajustes</h2><div class="card" style="max-width:520px">
+ <label>Punto de entrega</label><input id="cPlace" maxlength="60"><label>Días disponibles</label><div id="cDays" class="chips"></div><label>Hora fija</label><input id="cHour" type="time">
+ <label>Tu WhatsApp (8 dígitos)</label><input id="cWa" inputmode="numeric" maxlength="12" placeholder="7XXXXXXX"><label>Imagen de tu QR de pago</label><input id="cQr" type="file" accept="image/*"><div id="qrPrev" style="margin:8px 0"></div>
+ <p><button class="primary" id="cSave">Guardar</button></p></div></section>
+</main><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB=supabase.createClient('https://eragwigcbbggxyxaytug.supabase.co','sb_publishable_IV2jwVkrlItCBgRR9i7ppg_ffWbzHXu');
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'Bs '+Number(v).toFixed(2).replace(/\.00$/,'');
+const TYPES=['Deportivo','Retro / Clásico','Camioneta / Wagon','Muscle','Todoterreno','Fantasía','Otros'];
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const STATUSES=['Pendiente','Pendiente de pago QR','Confirmado','Entregado','Cancelado'];
+let P=[],O=[],C={days:[]},photo=null,editing=null,newQr=null;
+$('pType').innerHTML=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function toBlob(f,max=800){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.85)};im.onerror=no;im.src=URL.createObjectURL(f)})}
+async function up(blob,pre){const path=pre+'-'+Date.now()+'.jpg';const{error}=await SB.storage.from('cars').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return SB.storage.from('cars').getPublicUrl(path).data.publicUrl}
+function tab(t){['cars','ords','cfg'].forEach(x=>$(x).classList.toggle('hidden',x!==t))}
+$('nav').onclick=e=>{const t=e.target.closest('[data-t]');if(t)tab(t.dataset.t)};
+/* autos */
+async function loadP(){const{data,error}=await SB.from('products').select('*').order('id');if(error)return toast(error.message);P=data;rCars()}
+function rCars(){$('stat').textContent=P.length+' autos · '+P.reduce((a,p)=>a+p.stock,0)+' unidades';
+ $('inv').innerHTML=P.length?`<table><tr><th>Auto</th><th>Precio</th><th>Stock</th><th>Visible</th><th></th></tr>${P.map(p=>`<tr><td><span class="thumb">${p.img_url?`<img src="${esc(p.img_url)}" alt="">`:esc(p.emoji)}</span> ${esc(p.name)}</td><td>${money(p.price)}</td><td><span class="qty"><button class="sm" data-d="-1" data-id="${p.id}">−</button><b>${p.stock}</b><button class="sm" data-d="1" data-id="${p.id}">+</button></span></td><td><input type="checkbox" data-v="${p.id}" ${p.visible?'checked':''}></td><td><button class="sm" data-e="${p.id}">Editar</button> <button class="sm" data-x="${p.id}">Eliminar</button></td></tr>`).join('')}</table>`:'<p class="muted">Aún no cargaste autos.</p>'}
+$('inv').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=+(b.dataset.id||b.dataset.e||b.dataset.x);const p=P.find(x=>x.id===id);if(!p)return;
+ if(b.dataset.d){await SB.from('products').update({stock:Math.max(0,p.stock+ +b.dataset.d)}).eq('id',id);loadP()}
+ else if(b.dataset.e)edit(p);
+ else if(b.dataset.x&&confirm('¿Eliminar "'+p.name+'"?')){const r=await SB.from('products').delete().eq('id',id);if(r.error)toast(r.error.message);loadP()}};
+$('inv').onchange=async e=>{if(e.target.dataset.v){await SB.from('products').update({visible:e.target.checked}).eq('id',+e.target.dataset.v);loadP()}};
+function prev(u){$('prev').innerHTML=u?`<img src="${esc(u)}" alt="">`:'Sin foto'}
+function edit(p){editing=p;photo=null;$('pName').value=p.name;$('pPrice').value=p.price;$('pStock').value=p.stock;$('pType').value=p.type;$('pKw').value=p.kw||'';$('pDesc').value=p.description||'';$('pEmoji').value=p.emoji||'';$('pt').textContent='Editando: '+p.name;$('pCancel').classList.remove('hidden');prev(p.img_url);$('pf').scrollIntoView({behavior:'smooth'})}
+function reset(){editing=null;photo=null;$('pf').reset();$('pStock').value=1;$('pt').textContent='Añadir auto';$('pCancel').classList.add('hidden');prev(null)}
+$('pCancel').onclick=reset;
+$('pFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;photo=await toBlob(f);prev(URL.createObjectURL(photo))};
+$('pf').onsubmit=async e=>{e.preventDefault();const b=$('pSave');b.disabled=true;
+ try{let img_url=editing?editing.img_url:null;if(photo)img_url=await up(photo,'car');
+  const row={name:$('pName').value.trim(),price:+$('pPrice').value,stock:Math.max(0,Math.floor(+$('pStock').value)),type:$('pType').value,kw:$('pKw').value.trim(),emoji:$('pEmoji').value.trim()||'🏎️',description:$('pDesc').value.trim(),img_url};
+  const r=editing?await SB.from('products').update(row).eq('id',editing.id):await SB.from('products').insert(row);
+  if(r.error)throw r.error;reset();loadP();toast('Auto guardado ✔')}catch(err){toast('Error: '+(err.message||err))}b.disabled=false};
+/* pedidos */
+async function loadO(){const{data,error}=await SB.from('orders').select('*').order('created_at',{ascending:false});if(error)return toast(error.message);O=data;rOrd()}
+function rOrd(){const n=O.filter(o=>o.status.startsWith('Pendiente')).length;$('oCount').textContent=n?'('+n+')':'';
+ $('ordTbl').innerHTML=O.length?`<table><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th></tr>${O.map(o=>`<tr><td>${esc(o.id)}<div class="muted small">${esc(new Date(o.created_at).toLocaleString('es-BO'))}</div></td><td>${esc(o.customer_name)}<div class="small"><a href="https://wa.me/591${esc(o.whatsapp)}" target="_blank" rel="noopener" style="color:var(--green)">${esc(o.whatsapp)}</a></div></td><td class="small">${o.lines.map(x=>esc(x.name)+' ×'+esc(x.qty)).join('<br>')}<br>${esc(o.delivery)}<br>Pago: ${esc(o.payment)}</td><td>${money(o.total)}</td><td><select data-o="${esc(o.id)}">${STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<p class="muted">Aún no hay pedidos.</p>'}
+$('ordTbl').onchange=async e=>{const id=e.target.dataset.o;if(!id)return;const r=await SB.from('orders').update({status:e.target.value}).eq('id',id).select();if(r.error)toast('Error: '+r.error.message);else if(!r.data.length)toast('No se guardó: esta sesión no es de administrador. Toca Salir y entra de nuevo.');else toast('Estado actualizado ✔');loadO();loadP()};
+/* ajustes */
+function rDays(){$('cDays').innerHTML=DAYS.map((d,i)=>`<button type="button" class="chip ${C.days.includes(i)?'on':''}" data-i="${i}">${d.slice(0,3)}</button>`).join('')}
+async function loadC(){const{data}=await SB.from('settings').select('*').eq('id',1).single();if(!data)return;C=data;C.days=data.days||[];$('cPlace').value=data.place;$('cHour').value=data.hour;$('cWa').value=data.whatsapp;rDays();$('qrPrev').innerHTML=data.qr_url?`<img class="qrimg" src="${esc(data.qr_url)}" alt="QR">`:'<span class="muted small">Aún no subiste tu QR.</span>'}
+$('cDays').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;C.days=C.days.includes(i)?C.days.filter(x=>x!==i):[...C.days,i].sort();rDays()};
+$('cQr').onchange=async e=>{const f=e.target.files[0];if(!f)return;newQr=await toBlob(f,700);$('qrPrev').innerHTML=`<img class="qrimg" src="${URL.createObjectURL(newQr)}" alt="QR">`};
+$('cSave').onclick=async()=>{const wa=$('cWa').value.replace(/\D/g,'');if(wa&&!/^[67]\d{7}$/.test(wa))return toast('WhatsApp: 8 dígitos que empiecen con 6 o 7.');
+ try{const row={place:$('cPlace').value.trim()||'Plaza 24',days:C.days,hour:$('cHour').value||'16:00',whatsapp:wa};if(newQr){row.qr_url=await up(newQr,'qr');newQr=null}
+  const r=await SB.from('settings').update(row).eq('id',1);if(r.error)throw r.error;toast('Guardado ✔');loadC()}catch(err){toast('Error: '+(err.message||err))}};
+/* acceso */
+$('lf').onsubmit=async e=>{e.preventDefault();const{error}=await SB.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error){$('lm').textContent=/invalid login/i.test(error.message)?'Correo o contraseña incorrectos.':'Error: '+error.message;return}$('lm').textContent='';boot()};
+$('out').onclick=async()=>{await SB.auth.signOut();location.reload()};
+async function boot(){const{data:{session}}=await SB.auth.getSession();if(!session)return;
+ const{data:ok}=await SB.rpc('is_admin');if(!ok){await SB.auth.signOut();$('lm').textContent='Esta cuenta no es de administrador.';return}
+ $('login').classList.add('hidden');$('nav').classList.remove('hidden');tab('cars');loadP();loadO();loadC();
+ SB.channel('adm').on('postgres_changes',{event:'*',schema:'public',table:'orders'},p=>{if(p.eventType==='INSERT')toast('🔔 ¡Nuevo pedido!');loadO()}).on('postgres_changes',{event:'*',schema:'public',table:'products'},loadP).subscribe()}
+boot();
+</script></body></html>
